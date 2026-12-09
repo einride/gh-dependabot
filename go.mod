@@ -1,6 +1,6 @@
 module github.com/einride/gh-dependabot
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/atotto/clipboard v0.1.4
