@@ -8,6 +8,7 @@ import (
 	"go.einride.tech/sage/tools/sggit"
 	"go.einride.tech/sage/tools/sggo"
 	"go.einride.tech/sage/tools/sggolangcilintv2"
+	"go.einride.tech/sage/tools/sggovulncheck"
 	"go.einride.tech/sage/tools/sgmdformat"
 	"go.einride.tech/sage/tools/sgyamlfmt"
 )
@@ -65,4 +66,11 @@ func ConvcoCheck(ctx context.Context) error {
 func GitVerifyNoDiff(ctx context.Context) error {
 	sg.Logger(ctx).Println("verifying that git has no diff...")
 	return sggit.VerifyNoDiff(ctx)
+}
+
+// GoVulnCheck runs govulncheck in every Go module of the repo. It is not part
+// of the default target, so a vulnerability without a fix does not block merging.
+func GoVulnCheck(ctx context.Context) error {
+	sg.Logger(ctx).Println("checking Go modules for vulnerabilities...")
+	return sggovulncheck.RunAll(ctx)
 }
